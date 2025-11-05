@@ -1,0 +1,5 @@
+loadi 0 0x05
+loadi 1 0x05
+beq 0 1 0x01
+mult 2 0 1
+loadi 2 0x08

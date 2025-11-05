@@ -1,0 +1,200 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1539-g2693dd32b)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "F:\iverilog\lib\ivl\system.vpi";
+:vpi_module "F:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "F:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "F:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "F:\iverilog\lib\ivl\va_math.vpi";
+S_000001992f2e8c30 .scope module, "reg_file_tb" "reg_file_tb" 2 5;
+ .timescale 0 0;
+v000001992f2f2860_0 .var "CLK", 0 0;
+v000001992f2f27c0_0 .var "READREG1", 2 0;
+v000001992f2f24a0_0 .var "READREG2", 2 0;
+v000001992f2f2220_0 .net "REGOUT1", 7 0, L_000001992f2feda0;  1 drivers
+v000001992f2f2d60_0 .net "REGOUT2", 7 0, L_000001992f2fef60;  1 drivers
+v000001992f2f2ea0_0 .var "RESET", 0 0;
+v000001992f2f2540_0 .var "WRITEDATA", 7 0;
+v000001992f2f2f40_0 .var "WRITEENABLE", 0 0;
+v000001992f2f2fe0_0 .var "WRITEREG", 2 0;
+v000001992f2f2ae0_0 .var/i "i", 31 0;
+S_000001992f44e5c0 .scope module, "myregfile" "reg_file" 2 12, 3 1 0, S_000001992f2e8c30;
+ .timescale 0 0;
+    .port_info 0 /INPUT 3 "OUT2ADDRESS";
+    .port_info 1 /INPUT 3 "OUT1ADDRESS";
+    .port_info 2 /INPUT 3 "INADDRESS";
+    .port_info 3 /INPUT 8 "IN";
+    .port_info 4 /INPUT 1 "WRITE";
+    .port_info 5 /INPUT 1 "CLOCK";
+    .port_info 6 /INPUT 1 "RESET";
+    .port_info 7 /OUTPUT 8 "OUT1";
+    .port_info 8 /OUTPUT 8 "OUT2";
+L_000001992f2feda0/d .functor BUFZ 8, L_000001992f2f2c20, C4<00000000>, C4<00000000>, C4<00000000>;
+L_000001992f2feda0 .delay 8 (2,2,2) L_000001992f2feda0/d;
+L_000001992f2fef60/d .functor BUFZ 8, L_000001992f2f2180, C4<00000000>, C4<00000000>, C4<00000000>;
+L_000001992f2fef60 .delay 8 (2,2,2) L_000001992f2fef60/d;
+v000001992f44e750_0 .net "CLOCK", 0 0, v000001992f2f2860_0;  1 drivers
+v000001992f446f00_0 .net "IN", 7 0, v000001992f2f2540_0;  1 drivers
+v000001992f44e7f0_0 .net "INADDRESS", 2 0, v000001992f2f2fe0_0;  1 drivers
+v000001992f44e890_0 .net "OUT1", 7 0, L_000001992f2feda0;  alias, 1 drivers
+v000001992f44e930_0 .net "OUT1ADDRESS", 2 0, v000001992f2f27c0_0;  1 drivers
+v000001992f350fe0_0 .net "OUT2", 7 0, L_000001992f2fef60;  alias, 1 drivers
+v000001992f351080_0 .net "OUT2ADDRESS", 2 0, v000001992f2f24a0_0;  1 drivers
+v000001992f351120 .array "REGISTER", 0 7, 7 0;
+v000001992f3511c0_0 .net "RESET", 0 0, v000001992f2f2ea0_0;  1 drivers
+v000001992f351260_0 .net "WRITE", 0 0, v000001992f2f2f40_0;  1 drivers
+v000001992f2f2e00_0 .net *"_ivl_0", 7 0, L_000001992f2f2c20;  1 drivers
+v000001992f2f2720_0 .net *"_ivl_10", 4 0, L_000001992f2f22c0;  1 drivers
+L_000001992f351460 .functor BUFT 1, C4<00>, C4<0>, C4<0>, C4<0>;
+v000001992f2f2cc0_0 .net *"_ivl_13", 1 0, L_000001992f351460;  1 drivers
+v000001992f2f29a0_0 .net *"_ivl_2", 4 0, L_000001992f2f3080;  1 drivers
+L_000001992f351418 .functor BUFT 1, C4<00>, C4<0>, C4<0>, C4<0>;
+v000001992f2f2900_0 .net *"_ivl_5", 1 0, L_000001992f351418;  1 drivers
+v000001992f2f2a40_0 .net *"_ivl_8", 7 0, L_000001992f2f2180;  1 drivers
+v000001992f2f2b80_0 .var/i "i", 31 0;
+E_000001992f44a9d0 .event posedge, v000001992f44e750_0;
+L_000001992f2f2c20 .array/port v000001992f351120, L_000001992f2f3080;
+L_000001992f2f3080 .concat [ 3 2 0 0], v000001992f2f27c0_0, L_000001992f351418;
+L_000001992f2f2180 .array/port v000001992f351120, L_000001992f2f22c0;
+L_000001992f2f22c0 .concat [ 3 2 0 0], v000001992f2f24a0_0, L_000001992f351460;
+    .scope S_000001992f44e5c0;
+T_0 ;
+    %wait E_000001992f44a9d0;
+    %load/vec4 v000001992f3511c0_0;
+    %cmpi/e 1, 0, 1;
+    %jmp/0xz  T_0.0, 4;
+    %delay 1, 0;
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v000001992f2f2b80_0, 0, 32;
+T_0.2 ;
+    %load/vec4 v000001992f2f2b80_0;
+    %cmpi/s 8, 0, 32;
+    %jmp/0xz T_0.3, 5;
+    %pushi/vec4 0, 0, 8;
+    %ix/getv/s 3, v000001992f2f2b80_0;
+    %ix/load 4, 0, 0; Constant delay
+    %assign/vec4/a/d v000001992f351120, 0, 4;
+    %load/vec4 v000001992f2f2b80_0;
+    %addi 1, 0, 32;
+    %store/vec4 v000001992f2f2b80_0, 0, 32;
+    %jmp T_0.2;
+T_0.3 ;
+    %jmp T_0.1;
+T_0.0 ;
+    %load/vec4 v000001992f351260_0;
+    %cmpi/e 1, 0, 1;
+    %jmp/0xz  T_0.4, 4;
+    %delay 1, 0;
+    %load/vec4 v000001992f446f00_0;
+    %load/vec4 v000001992f44e7f0_0;
+    %pad/u 5;
+    %ix/vec4 3;
+    %ix/load 4, 0, 0; Constant delay
+    %assign/vec4/a/d v000001992f351120, 0, 4;
+T_0.4 ;
+T_0.1 ;
+    %jmp T_0;
+    .thread T_0;
+    .scope S_000001992f2e8c30;
+T_1 ;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001992f2f2860_0, 0, 1;
+    %vpi_call 2 20 "$dumpfile", "reg_file_wavedata.vcd" {0 0 0};
+    %vpi_call 2 21 "$dumpvars", 32'sb00000000000000000000000000000000, S_000001992f2e8c30 {0 0 0};
+    %pushi/vec4 0, 0, 32;
+    %store/vec4 v000001992f2f2ae0_0, 0, 32;
+T_1.0 ;
+    %load/vec4 v000001992f2f2ae0_0;
+    %cmpi/s 8, 0, 32;
+    %jmp/0xz T_1.1, 5;
+    %vpi_call 2 24 "$dumpvars", 32'sb00000000000000000000000000000001, &A<v000001992f351120, v000001992f2f2ae0_0 > {0 0 0};
+    ; show_stmt_assign_vector: Get l-value for compressed += operand
+    %load/vec4 v000001992f2f2ae0_0;
+    %pushi/vec4 1, 0, 32;
+    %add;
+    %store/vec4 v000001992f2f2ae0_0, 0, 32;
+    %jmp T_1.0;
+T_1.1 ;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001992f2f2ea0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001992f2f2f40_0, 0, 1;
+    %delay 4, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001992f2f2ea0_0, 0, 1;
+    %pushi/vec4 0, 0, 3;
+    %store/vec4 v000001992f2f27c0_0, 0, 3;
+    %pushi/vec4 4, 0, 3;
+    %store/vec4 v000001992f2f24a0_0, 0, 3;
+    %delay 6, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001992f2f2ea0_0, 0, 1;
+    %delay 2, 0;
+    %pushi/vec4 2, 0, 3;
+    %store/vec4 v000001992f2f2fe0_0, 0, 3;
+    %pushi/vec4 95, 0, 8;
+    %store/vec4 v000001992f2f2540_0, 0, 8;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001992f2f2f40_0, 0, 1;
+    %delay 7, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001992f2f2f40_0, 0, 1;
+    %delay 1, 0;
+    %pushi/vec4 2, 0, 3;
+    %store/vec4 v000001992f2f27c0_0, 0, 3;
+    %delay 7, 0;
+    %pushi/vec4 1, 0, 3;
+    %store/vec4 v000001992f2f2fe0_0, 0, 3;
+    %pushi/vec4 28, 0, 8;
+    %store/vec4 v000001992f2f2540_0, 0, 8;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001992f2f2f40_0, 0, 1;
+    %pushi/vec4 1, 0, 3;
+    %store/vec4 v000001992f2f27c0_0, 0, 3;
+    %delay 8, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001992f2f2f40_0, 0, 1;
+    %delay 8, 0;
+    %pushi/vec4 4, 0, 3;
+    %store/vec4 v000001992f2f2fe0_0, 0, 3;
+    %pushi/vec4 6, 0, 8;
+    %store/vec4 v000001992f2f2540_0, 0, 8;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001992f2f2f40_0, 0, 1;
+    %delay 8, 0;
+    %pushi/vec4 15, 0, 8;
+    %store/vec4 v000001992f2f2540_0, 0, 8;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001992f2f2f40_0, 0, 1;
+    %delay 10, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001992f2f2f40_0, 0, 1;
+    %delay 6, 0;
+    %pushi/vec4 7, 0, 3;
+    %store/vec4 v000001992f2f2fe0_0, 0, 3;
+    %pushi/vec4 50, 0, 8;
+    %store/vec4 v000001992f2f2540_0, 0, 8;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v000001992f2f2f40_0, 0, 1;
+    %delay 5, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v000001992f2f2f40_0, 0, 1;
+    %delay 10, 0;
+    %vpi_call 2 79 "$finish" {0 0 0};
+    %end;
+    .thread T_1;
+    .scope S_000001992f2e8c30;
+T_2 ;
+    %delay 4, 0;
+    %load/vec4 v000001992f2f2860_0;
+    %inv;
+    %store/vec4 v000001992f2f2860_0, 0, 1;
+    %jmp T_2;
+    .thread T_2;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "reg_file_tb.v";
+    "./reg_file.v";
